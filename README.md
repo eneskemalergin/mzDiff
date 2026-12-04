@@ -13,14 +13,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/eneskemalergin/mzDiff/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/eneskemalergin/mzDiff/ci.yml?branch=main&amp;style=flat-square&amp;logo=github&amp;label=CI" alt="CI"></a>
-  <a href="https://ziglang.org/download/"><img src="https://img.shields.io/badge/Zig-0.16.0-F7A41D?style=flat-square&amp;logo=zig&amp;logoColor=white" alt="Zig 0.16.0"></a>
-  <a href="#status-and-limits"><img src="https://img.shields.io/badge/status-development-C17D10?style=flat-square" alt="Status: development"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/license-MIT-4B9D6E?style=flat-square" alt="License: MIT"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/zig-0.16.0-F7A41D?style=flat-square&amp;logo=zig&amp;logoColor=white" alt="Zig 0.16.0" /></a>
+  <a href="#status-and-limits"><img src="https://img.shields.io/badge/status-development-C17D10?style=flat-square" alt="Status: development" /></a>
+  <a href="CHANGELOG.md#unreleased"><img src="https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square" alt="Version 0.1.0" /></a>
+  <a href="https://github.com/eneskemalergin/mzDiff/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/eneskemalergin/mzDiff/ci.yml?branch=main&amp;style=flat-square&amp;logo=github&amp;label=CI" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4B9D6E?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> | <a href="#what-it-looks-like">Output</a> | <a href="#install">Install</a> | <a href="#documentation">Documentation</a> | <a href="#speed">Speed</a> | <a href="#status-and-limits">Status</a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-CHANGELOG-E05D44?style=flat-square" alt="Changelog" /></a>
+  <a href="https://github.com/eneskemalergin/mzDiff/wiki"><img src="https://img.shields.io/badge/docs-WIKI-0066CC?style=flat-square" alt="Wiki" /></a>
+  <a href="https://github.com/eneskemalergin/mzDiff/issues"><img src="https://img.shields.io/badge/issues-GitHub-8B5CF6?style=flat-square" alt="GitHub issues" /></a>
 </p>
 
 <!-- markdownlint-enable MD041 -->
