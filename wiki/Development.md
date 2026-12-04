@@ -1,5 +1,7 @@
 # Development
 
+This page maps mzdiff's code onto its tests and the three tools that check its verdicts against real files, so a change to one can find the others.
+
 ## Build and test
 
 ```bash
@@ -16,6 +18,22 @@ zmz comes from its release, pinned by URL and hash in `build.zig.zon`; that pin 
 ```bash
 zig build test --fork=../zmz
 ```
+
+## How a run flows
+
+```mermaid
+flowchart LR
+    RA[read A.mzML<br/>own thread]
+    RB[read B.mzML<br/>own thread]
+    RA -- "16 records" --> P[pair<br/>bounded join]
+    RB -- "16 records" --> P
+    P ==> C[compare<br/>one pair]
+    C -- each difference --> L([--list, --view,<br/>--html]):::out
+    C -- classes --> R([report, --summary,<br/>exit status]):::out
+    classDef out fill:#116329,stroke:#4ac26b,color:#ffffff
+    linkStyle default stroke:#8b949e
+```
+<p align="center"><sub><b>Figure 1.</b> Each file is parsed, decoded, and reduced to facts on its own thread; the main thread pairs and compares. At most 16 records per side wait in each queue, and their memory goes back to the reader for reuse. The list and the views stream each difference as it is found; the report keeps one class per path, key, and kind.</sub></p>
 
 ## Source layout
 
@@ -43,7 +61,7 @@ A new check gets its harness case first.
 
 ## Corpus runs
 
-`tools/corpus.sh` converts Thermo `.raw` files with one tool (mzBridge, OpenTFRaw, or mzdata), compares each output with the ThermoRawFileParser mzML beside the `.raw`, and runs mzValidate on each output. It needs an [mzBridge](https://github.com/eneskemalergin/mzBridge) checkout beside this one (`../mzBridge`, or `MZBRIDGE=PATH`) with its `zig-out/bin/mzBridge` built and the peers and mzValidate in its `tools/bin/`.
+`tools/corpus.sh` converts Thermo `.raw` files with one tool (mzBridge, OpenTFRaw, or mzdata), compares each output with the ThermoRawFileParser mzML beside the `.raw`, and runs mzValidate on each output. It needs an [mzBridge](https://github.com/eneskemalergin/mzBridge) checkout beside this one (`../mzBridge`, or `MZBRIDGE=PATH`) with the peers in its `tools/bin/`; for `-t mzbridge` it builds mzBridge there first. mzValidate in the same `tools/bin/` fills the validation column, and without it the outputs go unvalidated, with a warning.
 
 ```bash
 tools/corpus.sh [-t mzbridge|opentfraw|mzdata] [-o OUT] [-c DIR] [-b BASELINE] [RAW...]

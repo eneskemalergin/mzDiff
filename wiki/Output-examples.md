@@ -1,6 +1,6 @@
 # Output examples
 
-Every example on this page is real output from one pair of files: a PRM run on an Orbitrap Fusion from PRIDE [PXD006618](https://www.ebi.ac.uk/pride/archive/projects/PXD006618) (`1fmol_HSP90_SILpepmix_PRM.raw`, 2,103 spectra), converted twice. A, `trfp.mzML`, is ThermoRawFileParser's mzML; B, `mzdata.mzML`, is the [mzdata](https://github.com/mobiusklein/mzdata) converter's. They differ in 11 major and 14 minor classes, so every mode has something to show.
+Every example on this page is real output from one pair of files: a PRM run on an Orbitrap Fusion from PRIDE [PXD006618](https://www.ebi.ac.uk/pride/archive/projects/PXD006618) (`1fmol_HSP90_SILpepmix_PRM.raw`, 2,103 spectra), converted twice. A, `trfp.mzML`, is ThermoRawFileParser's mzML; B, `mzdata.mzML`, is the [mzdata](https://github.com/mobiusklein/mzdata) converter's. They differ in 11 major and 14 minor classes, so every mode has something to show. [Getting started](Getting-started) walks through a tolerated run and a failing one step by step; this page is the catalogue of what each mode and format prints.
 
 ## The report
 
@@ -169,25 +169,6 @@ mzdiff --view --html --record "controllerType=0 controllerNumber=1 scan=5" --rec
 ```
 
 ![The page for two records of the PRM pair](https://github.com/eneskemalergin/mzDiff/raw/main/assets/html-view.png)
-
-## A tolerated run
-
-The same run converted by [mzBridge](https://github.com/eneskemalergin/mzBridge) differs only in intensity precision, a minor class, so the verdict is `tolerated` and the exit status 0:
-
-```text
-$ mzdiff trfp.mzML mzbridge.mzML
-A  trfp.mzML  (ThermoRawFileParser)
-B  mzbridge.mzML  (mzBridge)
-spectra        A 2103  B 2103  paired 2103
-chromatograms  A 1  B 1  paired 1
-result         tolerated: 0 critical, 0 major, 1 minor difference classes
-
-minor
-      2103  array precision differs    spectrum  array:MS:1000515 (intensity array)
-            controllerType=0 controllerNumber=1 scan=1  A: float64  B: float32
-            controllerType=0 controllerNumber=1 scan=2  A: float64  B: float32
-            controllerType=0 controllerNumber=1 scan=3  A: float64  B: float32
-```
 
 ## A run that cannot complete
 
