@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="title description">
   <title id="title">mzDiff</title>
-  <desc id="description">Warm XML brackets enclose a profile spectrum with one peak redrawn in orange where the compared file differs, a small MS DATA label, and an orange delta for difference.</desc>
+  <desc id="description">A balance with the same mass spectrum in each pan; in the right pan one peak stands taller, in orange, and takes that pan down. It stands on two feet with the orange Z of the Zig logo seated between them.</desc>
   <rect x="3" y="3" width="154" height="154" rx="27" fill="#151515" stroke="#f7a41d" stroke-width="3"/>
-  <path d="M44 39 25 80l19 41M116 39l19 41-19 41" fill="none" stroke="#f4eed7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M51.5 80h5l2-10 2 10h6l2-26 2 26h5l2-15 2 15h6l2-39 2 39h5l2-23 2 23h10" fill="none" stroke="#f4eed7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M84.5 80l3-24 3 24" fill="none" stroke="#f7a41d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="79.9" y="92.7" fill="#f4eed7" font-family="monospace" font-size="10" letter-spacing="1" text-anchor="middle">MS DATA</text>
-  <path d="M80 103.5 90 120.5H70Z" fill="none" stroke="#f7a41d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M65 122.5L71 110H89L95 122.5Z" fill="#f4eed7"/>
+  <path d="M80 32V110" fill="none" stroke="#f4eed7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34.34 26.39L125.66 37.61" fill="none" stroke="#f4eed7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="32" r="6" fill="#f4eed7"/>
+  <path d="M18.34 70.39L34.34 26.39L50.34 70.39" fill="none" stroke="#f4eed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.34 69.09v-7M29.34 69.09v-16M34.34 69.09v-11M39.34 69.09v-20M44.34 69.09v-8" fill="none" stroke="#f4eed7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109.66 81.61L125.66 37.61L141.66 81.61" fill="none" stroke="#f4eed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M115.66 80.31v-7M120.66 80.31v-16M130.66 80.31v-20M135.66 80.31v-8" fill="none" stroke="#f4eed7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M125.66 80.31v-26" fill="none" stroke="#f7a41d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.34 70.39H52.34A18 10 0 0 1 16.34 70.39ZM107.66 81.61H143.66A18 10 0 0 1 107.66 81.61Z" fill="#f4eed7"/>
+  <path d="M46.75 127.3H74.65L66.7 136.8H46.75A4.75 4.75 0 0 1 46.75 127.3Z" fill="#f4eed7"/>
+  <path d="M93.6 127.3H113.25A4.75 4.75 0 0 1 113.25 136.8H85.65Z" fill="#f4eed7"/>
+  <g fill="#f7a41d" transform="translate(72.5 125.1) scale(0.1)"><polygon points="56,22 62,36 37,44"/><polygon points="56,22 111,22 111,44 37,44 56,32"/><polygon points="116,95 97,117 90,104"/><polygon points="116,95 100,104 97,117 42,117 42,95"/><polygon points="150,0 52,117 3,140 101,22"/></g>
 </svg>

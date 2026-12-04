@@ -1,7 +1,11 @@
 <!-- markdownlint-disable MD033 MD041 -->
 
 <p align="center">
-  <img src="assets/logo-readme.svg" alt="mzDiff" width="180">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-readme-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-readme-light.svg">
+    <img src="assets/logo-readme-light.svg" alt="mzDiff" width="180">
+  </picture>
 </p>
 
 <p align="center">
@@ -21,7 +25,13 @@
 
 <!-- markdownlint-enable MD041 -->
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+    <img src="assets/footer-light.svg" alt="" width="480">
+  </picture>
+</p>
 
 mzdiff compares a reference mzML (A) with an output under test (B) and reports every difference that changes what a reader would get, classed as critical, major, or minor. I built it to check [mzBridge](https://github.com/eneskemalergin/mzBridge), my native Thermo `.raw` converter, against the ThermoRawFileParser mzML of the same run. It checks other converters the same way.
 
@@ -225,8 +235,14 @@ Contributions are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) says what a change
 
 ## License
 
-mzdiff is licensed under the [MIT License](LICENSE), and so are its logo and icon.
+mzdiff is licensed under the [MIT License](LICENSE). The logo and separator in `assets/` adapt the Zig logo and are licensed CC BY-SA 4.0; [`NOTICE`](NOTICE) has the details.
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+    <img src="assets/footer-light.svg" alt="" width="480">
+  </picture>
+</p>
 
-<p align="center"><sub>Two files, the same run;<br>bytes disagree, meaning holds<br>until a peak drops.</sub></p>
+<p align="center"><sub><em>Two files, the same run;</em><br><em>bytes disagree, meaning holds</em><br><em>until a peak drops.</em></sub></p>
