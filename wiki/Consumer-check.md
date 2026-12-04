@@ -10,6 +10,15 @@ Sage's outcome for the 200 spectra, in the Sage column: **fatal** (the run fails
 
 ## Results
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/consumer-grid-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/consumer-grid-light.png">
+    <img alt="A grid of mzdiff's verdict (critical, major, minor, same, exit 3) against Sage's outcome (fatal, lost, wrong, shifted, none), with the number of defects in each cell. Every fatal, lost, or wrong cell lies in the critical or major rows except one, same against fatal." src="assets/consumer-grid-light.png">
+  </picture>
+</p>
+<p align="center"><sub><b>Figure 1.</b> The 39 defects of the table below, by mzdiff's verdict and Sage's outcome. Blue cells are defects that cost Sage its results; all of them are critical or major in mzdiff except the outlined one, Base64 broken across lines.</sub></p>
+
 | Defect in B                  | mzDiff                    | mzValidate      | Sage                          |
 | ---------------------------- | ------------------------- | --------------- | ----------------------------- |
 | spectrum removed             | critical                  | error           | 200 lost                      |

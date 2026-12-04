@@ -22,7 +22,7 @@ One at a time:
 
 - Text by default, colored under `--color auto|always|never`. `NO_COLOR` and `CLICOLOR_FORCE` are honored.
 - `--json`: one document for the report and the summary, JSON Lines for `--list`, ending with a summary line. See [JSON output](JSON-output).
-- `--tsv`: the report as tab-separated rows; the columns are stable for scripts.
+- `--tsv`: tab-separated rows with a header row: one row per class for the report, one per difference for `--list`, one row of counts for `--summary`. The columns are stable for scripts.
 - `--html`: with `--view`, one self-contained page (see [The page](#the-page)).
 
 ## Selection

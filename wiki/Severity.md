@@ -12,6 +12,23 @@ The verdict follows from them: `differs` when anything reaches `--fail-on` (defa
 
 Severity is decided by key: exact keys first, then the key's ancestry in the bundled PSI-MS vocabulary, then the default.
 
+```mermaid
+flowchart TD
+    D[a difference<br/>and its key] --> S{--set KEY=LEVEL?}
+    S -- given --> L1([that level])
+    S -- not given --> C{a check that<br/>sets its own?}
+    C -- "tolerance, lost record, dropped unit,<br/>total ion current to 0" --> L2([the check's level])
+    C -- no --> E{in the<br/>exact table?}
+    E -- yes --> L3([the table's level])
+    E -- no --> A{array: key?}
+    A -- yes --> MJ([major])
+    A -- no --> P{PSI-MS<br/>accession?}
+    P -- "under a listed parent" --> L4([the parent's level])
+    P -- "anything else" --> MN([minor])
+    linkStyle default stroke:#8b949e
+```
+<p align="center"><sub><b>Figure 1.</b> The first question that answers decides. A level of <code>ignored</code> drops the difference, and a critical one inside <code>fileContent</code> is lowered to major.</sub></p>
+
 - **critical**: peaks (m/z, intensity, and time arrays), MS level, polarity, centroid or profile, spectrum type, scan start time (also when its unit is dropped), isolation target, selected ion m/z, charge, the dissociation method, the instrument model, a spectrum present on one side only, a total ion current that drops to zero (readers take the spectrum for empty and skip it), and `form:integer`.
 - **major**: isolation offsets, collision and supplemental energies, filter string, injection time, scan window, total ion current, base peak, lowest and highest m/z, FAIMS voltage, selected-ion intensity, `spectrumRef`, source SHA-1, serial number, a calibration spectrum, analyzer, ionization and detector terms (also per scan), chromatogram type, the run's start time, file content, a chromatogram present on one side only, peaks in another order (`array:peaks`), spectra out of their files' order (`order`), precursors in another order (`precursorOrder`), the native ids of spectra paired by scan number (`id`), the index trailer (`indexed`, `indexListOffset`), any other array, `form:paramGroup`, and `form:numpress`.
 - **minor**: everything else, including unknown terms and user parameters.

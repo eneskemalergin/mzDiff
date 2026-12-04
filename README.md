@@ -1,7 +1,11 @@
 <!-- markdownlint-disable MD033 MD041 -->
 
 <p align="center">
-  <img src="assets/logo-readme.svg" alt="mzDiff" width="180">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-readme-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-readme-light.svg">
+    <img src="assets/logo-readme-light.svg" alt="mzDiff" width="180">
+  </picture>
 </p>
 
 <p align="center">
@@ -9,23 +13,32 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/eneskemalergin/mzDiff/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/eneskemalergin/mzDiff/ci.yml?branch=main&amp;style=flat-square&amp;logo=github&amp;label=CI" alt="CI"></a>
-  <a href="https://ziglang.org/download/"><img src="https://img.shields.io/badge/Zig-0.16.0-F7A41D?style=flat-square&amp;logo=zig&amp;logoColor=white" alt="Zig 0.16.0"></a>
-  <a href="#status-and-limits"><img src="https://img.shields.io/badge/status-development-C17D10?style=flat-square" alt="Status: development"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/license-MIT-4B9D6E?style=flat-square" alt="License: MIT"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/zig-0.16.0-F7A41D?style=flat-square&amp;logo=zig&amp;logoColor=white" alt="Zig 0.16.0" /></a>
+  <a href="#status-and-limits"><img src="https://img.shields.io/badge/status-development-C17D10?style=flat-square" alt="Status: development" /></a>
+  <a href="CHANGELOG.md#unreleased"><img src="https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square" alt="Version 0.1.0" /></a>
+  <a href="https://github.com/eneskemalergin/mzDiff/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/eneskemalergin/mzDiff/ci.yml?branch=main&amp;style=flat-square&amp;logo=github&amp;label=CI" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4B9D6E?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> | <a href="#what-it-looks-like">Output</a> | <a href="#install">Install</a> | <a href="#documentation">Documentation</a> | <a href="#speed">Speed</a> | <a href="#status-and-limits">Status</a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-CHANGELOG-E05D44?style=flat-square" alt="Changelog" /></a>
+  <a href="https://github.com/eneskemalergin/mzDiff/wiki"><img src="https://img.shields.io/badge/docs-WIKI-0066CC?style=flat-square" alt="Wiki" /></a>
+  <a href="https://github.com/eneskemalergin/mzDiff/issues"><img src="https://img.shields.io/badge/issues-GitHub-8B5CF6?style=flat-square" alt="GitHub issues" /></a>
 </p>
 
 <!-- markdownlint-enable MD041 -->
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+    <img src="assets/footer-light.svg" alt="" width="480">
+  </picture>
+</p>
 
 mzdiff compares a reference mzML (A) with an output under test (B) and reports every difference that changes what a reader would get, classed as critical, major, or minor. I built it to check [mzBridge](https://github.com/eneskemalergin/mzBridge), my native Thermo `.raw` converter, against the ThermoRawFileParser mzML of the same run. It checks other converters the same way.
 
-Two converters never write the same bytes: ids, offsets, number spelling, parameter order, and software names all differ. mzdiff ignores that bookkeeping by rule and compares what is left: every spectrum and chromatogram, paired in any order; every attribute, cvParam, and userParam; the decoded arrays; and the header. A difference it fails to report is its worst defect, so every check has a case in a defect harness that shows it can fail, and the severities were checked against what a search engine does with each defect ([Consumer check](https://github.com/eneskemalergin/mzDiff/wiki/Consumer-check)).
+Two converters never write the same bytes: ids, offsets, number spelling, parameter order, and software names all differ. mzdiff ignores that bookkeeping and compares what is left: every spectrum and chromatogram, paired in any order; every attribute, cvParam, and userParam; the decoded arrays; and the header. A difference it fails to report is its worst defect, so every check has a case in a defect harness that shows it can fail, and the severities were checked against what a search engine does with each defect ([Consumer check](https://github.com/eneskemalergin/mzDiff/wiki/Consumer-check)).
 
 It also reports where B writes the same data in a form readers fail on (a charge written `2.0`, parameters moved into a group, Numpress arrays), since a file that matches the reference value for value can still break a search engine. What a file must be on its own (index offsets, checksum, schema, vocabulary) is left to [mzValidate](https://github.com/eneskemalergin/mzValidate).
 
@@ -173,13 +186,13 @@ complete: differs | classes: critical 0, major 11, minor 14 | spectra: A 2103, B
   <img src="assets/html-view.png" alt="The mzdiff page for one record of the PRM pair" width="900">
 </p>
 
-[Output examples](https://github.com/eneskemalergin/mzDiff/wiki/Output-examples) shows every mode and format on this pair, including a tolerated run and a run that cannot complete.
+[Getting started](https://github.com/eneskemalergin/mzDiff/wiki/Getting-started) walks through a tolerated run and a failing one, and [Output examples](https://github.com/eneskemalergin/mzDiff/wiki/Output-examples) shows every mode and format on this pair, including a run that cannot complete.
 
 The verdict is `same`, `tolerated` (nothing at or above `--fail-on`, default `major`), or `differs`. Exit status 0 for same or tolerated, 1 for differs, 2 for a usage error, and 3 when the comparison cannot complete (a file missing, unreadable, or cut short), as for mzValidate. [Usage](https://github.com/eneskemalergin/mzDiff/wiki/Usage) covers every mode, format, and option, and [Reading a report](https://github.com/eneskemalergin/mzDiff/wiki/Reading-a-report) what each kind of difference says about the tool that wrote B.
 
 ## Install
 
-Build from source with **Zig 0.16.0** exactly. mzdiff reads mzML through [zmz](https://github.com/eneskemalergin/zmz) 0.1.0, which `zig build` fetches from its release and checks against the hash in `build.zig.zon`:
+Build from source with **Zig 0.16.0** exactly. mzdiff reads mzML through [zmz](https://github.com/eneskemalergin/zmz) 0.2.0, which `zig build` fetches from its release and checks against the hash in `build.zig.zon`:
 
 ```bash
 git clone https://github.com/eneskemalergin/mzDiff.git
@@ -192,7 +205,7 @@ The binary is `zig-out/bin/mzdiff`, one static executable. See [Status and limit
 
 ## Documentation
 
-[The wiki](https://github.com/eneskemalergin/mzDiff/wiki) explains each part in depth: [usage](https://github.com/eneskemalergin/mzDiff/wiki/Usage), [output examples](https://github.com/eneskemalergin/mzDiff/wiki/Output-examples), [what mzdiff compares](https://github.com/eneskemalergin/mzDiff/wiki/What-mzdiff-compares), [severity](https://github.com/eneskemalergin/mzDiff/wiki/Severity), [reading a report](https://github.com/eneskemalergin/mzDiff/wiki/Reading-a-report), the [consumer check](https://github.com/eneskemalergin/mzDiff/wiki/Consumer-check) behind the severities, [JSON output](https://github.com/eneskemalergin/mzDiff/wiki/JSON-output), [untrusted input](https://github.com/eneskemalergin/mzDiff/wiki/Untrusted-input), and [development](https://github.com/eneskemalergin/mzDiff/wiki/Development).
+[The wiki](https://github.com/eneskemalergin/mzDiff/wiki) explains each part in depth: [getting started](https://github.com/eneskemalergin/mzDiff/wiki/Getting-started), [usage](https://github.com/eneskemalergin/mzDiff/wiki/Usage), [output examples](https://github.com/eneskemalergin/mzDiff/wiki/Output-examples), [what mzdiff compares](https://github.com/eneskemalergin/mzDiff/wiki/What-mzdiff-compares), [pairing](https://github.com/eneskemalergin/mzDiff/wiki/Pairing), [tolerances](https://github.com/eneskemalergin/mzDiff/wiki/Tolerances), [severity](https://github.com/eneskemalergin/mzDiff/wiki/Severity), [reading a report](https://github.com/eneskemalergin/mzDiff/wiki/Reading-a-report), the [consumer check](https://github.com/eneskemalergin/mzDiff/wiki/Consumer-check) behind the severities, [JSON output](https://github.com/eneskemalergin/mzDiff/wiki/JSON-output), [untrusted input](https://github.com/eneskemalergin/mzDiff/wiki/Untrusted-input), and [development](https://github.com/eneskemalergin/mzDiff/wiki/Development).
 
 In this repository, `tools/` holds the checks behind the severities: `mutate.py` injects one defect at a time and checks that mzdiff reports it, `corpus.sh` compares converter outputs with a reference across many runs, and `consumer.py` runs a search engine on the same defects.
 
@@ -225,8 +238,14 @@ Contributions are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) says what a change
 
 ## License
 
-mzdiff is licensed under the [MIT License](LICENSE), and so are its logo and icon.
+mzdiff is licensed under the [MIT License](LICENSE). The logo and separator in `assets/` adapt the Zig logo and are licensed CC BY-SA 4.0; [`NOTICE`](NOTICE) has the details.
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+    <img src="assets/footer-light.svg" alt="" width="480">
+  </picture>
+</p>
 
-<p align="center"><sub>Two files, the same run;<br>bytes disagree, meaning holds<br>until a peak drops.</sub></p>
+<p align="center"><sub><em>Two files, the same run;</em><br><em>bytes disagree, meaning holds</em><br><em>until a peak drops.</em></sub></p>

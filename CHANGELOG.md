@@ -6,14 +6,14 @@ All notable changes to mzdiff are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
-The first version of mzdiff, which compares a reference mzML (A) with an output under test (B) by meaning and reports each difference as critical, major, or minor. It needs Zig 0.16.0 to build and reads mzML through zmz 0.1.0.
+The first version of mzdiff, which compares a reference mzML (A) with an output under test (B) by meaning and reports each difference as critical, major, or minor. It needs Zig 0.16.0 to build and reads mzML through zmz 0.2.0.
 
 ### Added
 
 - **Comparison:**
   - Pairs spectra by native id in any vendor's format, by scan number when the formats differ, or by position; chromatograms by id, then by type. Records pair in any order, in bounded memory.
   - Compares the header, every attribute, `cvParam`, and `userParam` with its unit, each scan's instrument configuration, the decoded arrays by role, and the index trailer.
-  - Ignores bookkeeping by rule (ids, offsets, software, compression, number spelling, parameter order), so `--set` can turn any of it back on.
+  - Ignores bookkeeping: ids, index attributes, counts, and references by rule, which `--set` can turn back on; software, processing, and array encoding are not read; number spelling and parameter order never count.
   - Treats rounding, 32-bit storage, and m/z within `--ppm` as minor; a term of the same kind in place of another as one difference; a more specific term as minor.
   - Reports data written in a form readers fail on: `form:integer`, `form:paramGroup`, and `form:numpress`.
 - **Severity:** by exact key, then by ancestry in the bundled PSI-MS vocabulary, then minor; `--set KEY=LEVEL` overrides any key, and `--fail-on` sets the level that fails the run.
