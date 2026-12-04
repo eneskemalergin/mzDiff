@@ -6,7 +6,7 @@ All notable changes to mzdiff are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
-The first version of mzdiff, which compares a reference mzML (A) with an output under test (B) by meaning and reports each difference as critical, major, or minor. It needs Zig 0.16.0 to build and reads mzML through zmz 0.1.0.
+The first version of mzdiff, which compares a reference mzML (A) with an output under test (B) by meaning and reports each difference as critical, major, or minor. It needs Zig 0.16.0 to build and reads mzML through zmz 0.2.0.
 
 ### Added
 
